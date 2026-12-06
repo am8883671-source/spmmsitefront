@@ -1,0 +1,58 @@
+<section class="contact-header">
+  <div class="container">
+    <h1>Contact Aarogya Care Hospital</h1>
+    <p>We are available 24/7 for medical enquiries, ambulance assistance, and patient support.</p>
+  </div>
+</section>
+
+<section class="container contact-grid">
+  <div class="contact-info">
+    <div class="card info-box">
+      <h3>📍 Hospital Address</h3>
+      <p>Aarogya Care Multi-Specialty Hospital, Near Shivaji Park, Kolhapur, Maharashtra - 416001</p>
+    </div>
+    <div class="card info-box">
+      <h3>📞 Emergency & OPD Helplines</h3>
+      <p><strong>24/7 Ambulance:</strong> 1800-120-9911</p>
+      <p><strong>OPD Reception:</strong> +91 231 2654321</p>
+    </div>
+    <div class="card info-box">
+      <h3>✉️ Email & Timings</h3>
+      <p><strong>Email:</strong> care&#64;aarogyahospital.com</p>
+      <p><strong>Visiting Hours:</strong> 10:00 AM – 1:00 PM & 5:00 PM – 8:00 PM</p>
+    </div>
+  </div>
+
+  <div class="card contact-form-card">
+    <h2>Send Us an Enquiry</h2>
+    <div *ngIf="submitted" class="alert-success">
+      ✅ Thank you! Your enquiry has been received by our hospital helpdesk.
+    </div>
+
+    <form (ngSubmit)="sendEnquiry()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="enquiry.name" name="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" [(ngModel)]="enquiry.email" name="email" placeholder="name@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" [(ngModel)]="enquiry.phone" name="phone" placeholder="10-digit mobile number" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" [(ngModel)]="enquiry.subject" name="subject" placeholder="Appointment / Health Checkup / Insurance" required>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea rows="4" [(ngModel)]="enquiry.message" name="message" placeholder="Write your query here..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary full-width">Submit Enquiry</button>
+    </form>
+  </div>
+</section>

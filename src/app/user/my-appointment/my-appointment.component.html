@@ -1,0 +1,52 @@
+<div class="card">
+  <div class="header-row">
+    <div>
+      <h2>📋 My Appointments</h2>
+      <p>Track your upcoming and past OPD consultations</p>
+    </div>
+    <a routerLink="/user/book-appointment" class="btn btn-primary">+ New Appointment</a>
+  </div>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Department</th>
+          <th>Doctor</th>
+          <th>Date & Time</th>
+          <th>Symptoms</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let apt of appointments">
+          <td><strong>{{ apt._id }}</strong></td>
+          <td>{{ apt.department }}</td>
+          <td>{{ apt.doctorName }}</td>
+          <td>{{ apt.date }} <br><small>{{ apt.timeSlot }}</small></td>
+          <td>{{ apt.symptoms || 'General Checkup' }}</td>
+          <td>
+            <span class="badge"
+              [ngClass]="{
+                'badge-success': apt.status === 'Confirmed' || apt.status === 'Completed',
+                'badge-warning': apt.status === 'Pending',
+                'badge-danger': apt.status === 'Cancelled'
+              }">
+              {{ apt.status }}
+            </span>
+          </td>
+          <td>
+            <button
+              *ngIf="apt.status !== 'Cancelled'"
+              (click)="cancelAppointment(apt._id)"
+              class="btn btn-danger btn-sm">
+              Cancel
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="admin-wrapper">
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <span class="icon">🛡️</span>
+      <div>
+        <h2>Aarogya Admin</h2>
+        <small>Hospital Control Panel</small>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">📊 Dashboard</a>
+      <a routerLink="/admin/manage-patients" routerLinkActive="active">🧑‍⚕️ Manage Patients</a>
+      <a routerLink="/admin/manage-department" routerLinkActive="active">🏥 Manage Departments</a>
+      <a routerLink="/admin/manage-feedback" routerLinkActive="active">💬 Manage Feedback</a>
+      <a routerLink="/admin/manage-enquiries" routerLinkActive="active">📩 Manage Enquiries</a>
+    </nav>
+
+    <div class="admin-footer">
+      <button (click)="logout()" class="btn btn-danger full-btn">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <h3>Aarogya Care Hospital — Administration</h3>
+      <span class="badge badge-success">Logged in as admin&#64;123</span>
+    </header>
+    <div class="admin-body">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

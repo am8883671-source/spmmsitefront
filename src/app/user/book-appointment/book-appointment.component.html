@@ -1,0 +1,62 @@
+<div class="card booking-card">
+  <div class="card-title">
+    <h2>📅 Book Doctor Appointment</h2>
+    <p>Schedule an OPD consultation with our specialist doctors at Aarogya Care Hospital</p>
+  </div>
+
+  <div *ngIf="bookingSuccess" class="success-banner">
+    ✅ Appointment Confirmed! Redirecting to My Appointments...
+  </div>
+
+  <form (ngSubmit)="submitBooking()">
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Patient Full Name</label>
+        <input type="text" [(ngModel)]="form.patientName" name="patientName" required>
+      </div>
+      <div class="form-group">
+        <label>Patient Email</label>
+        <input type="email" [(ngModel)]="form.patientEmail" name="patientEmail" required>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="text" [(ngModel)]="form.phone" name="phone" placeholder="9876543210" required>
+      </div>
+      <div class="form-group">
+        <label>Select Department</label>
+        <select [(ngModel)]="form.department" name="department" (change)="onDepartmentChange()">
+          <option *ngFor="let d of departments" [value]="d.name">{{ d.name }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="form-group">
+        <label>Select Specialist Doctor</label>
+        <select [(ngModel)]="form.doctorName" name="doctorName">
+          <option *ngFor="let doc of availableDoctors" [value]="doc.name">{{ doc.name }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Appointment Date</label>
+        <input type="date" [(ngModel)]="form.date" name="date" required>
+      </div>
+      <div class="form-group">
+        <label>Preferred Time Slot</label>
+        <select [(ngModel)]="form.timeSlot" name="timeSlot">
+          <option *ngFor="let slot of timeSlots" [value]="slot">{{ slot }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Symptoms / Reason for Visit</label>
+      <textarea rows="3" [(ngModel)]="form.symptoms" name="symptoms" placeholder="Describe your symptoms briefly..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirm Appointment</button>
+  </form>
+</div>

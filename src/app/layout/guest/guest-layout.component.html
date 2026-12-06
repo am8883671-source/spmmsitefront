@@ -1,0 +1,54 @@
+<header class="navbar">
+  <div class="container nav-content">
+    <a routerLink="/guest/home" class="brand">
+      <span class="brand-icon">🏥</span>
+      <div>
+        <h1>Aarogya Care</h1>
+        <span>Multi-Specialty Hospital</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/guest/home" routerLinkActive="active">Home</a>
+      <a routerLink="/guest/about-us" routerLinkActive="active">About Us</a>
+      <a routerLink="/guest/departments" routerLinkActive="active">Departments</a>
+      <a routerLink="/guest/contact-us" routerLinkActive="active">Contact Us</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a routerLink="/guest/login" class="btn btn-outline">Login</a>
+      <a routerLink="/guest/register" class="btn btn-primary">Register</a>
+    </div>
+  </div>
+</header>
+
+<main class="guest-main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>🏥 Aarogya Care Hospital</h3>
+      <p>Delivering compassionate, advanced, and affordable multi-specialty healthcare with 24/7 emergency & critical care support.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a routerLink="/guest/home">Home</a></li>
+        <li><a routerLink="/guest/about-us">About Hospital</a></li>
+        <li><a routerLink="/guest/departments">Departments & Doctors</a></li>
+        <li><a routerLink="/guest/contact-us">Contact & Emergency</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Emergency Helpline</h4>
+      <p class="emergency-num">📞 1800-120-9911 (24/7)</p>
+      <p>📍 Shivaji Park Road, Kolhapur, Maharashtra</p>
+      <p>✉️ care&#64;aarogyahospital.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Aarogya Care Hospital. All Rights Reserved.</p>
+  </div>
+</footer>

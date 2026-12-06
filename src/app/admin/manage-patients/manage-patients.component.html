@@ -1,0 +1,31 @@
+<div class="card">
+  <h2>🧑‍⚕️ Manage Registered Patients</h2>
+  <p class="sub">Directory of all patients registered at Aarogya Care Hospital</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Patient ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Age / Gender</th>
+        <th>Blood Group</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of patients">
+        <td><strong>{{ p._id }}</strong></td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.age || 30 }} yrs / {{ p.gender || 'Male' }}</td>
+        <td><span class="badge badge-danger">{{ p.bloodGroup || 'O+' }}</span></td>
+        <td>
+          <button (click)="removePatient(p._id)" class="btn btn-danger btn-xs">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

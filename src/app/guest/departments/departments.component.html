@@ -1,0 +1,65 @@
+<section class="dept-banner">
+  <div class="container">
+    <h1>Centers of Excellence & Specialist Doctors</h1>
+    <p>Meet our experienced medical specialists across multi-disciplinary clinical departments.</p>
+  </div>
+</section>
+
+<section class="container dept-container">
+  <div class="dept-grid">
+    <div class="card dept-card" *ngFor="let dept of departments">
+      <div class="dept-top">
+        <span class="dept-icon">{{ dept.icon || '🏥' }}</span>
+        <div>
+          <h3>{{ dept.name }}</h3>
+          <span class="hod-badge">HOD: {{ dept.headDoctor }}</span>
+        </div>
+      </div>
+
+      <p class="dept-desc">{{ dept.description }}</p>
+
+      <div class="doctors-list">
+        <h4>👨‍⚕️ Consultant Doctors</h4>
+        <div class="doctor-item" *ngFor="let doc of dept.doctors">
+          <div>
+            <strong>{{ doc.name }}</strong>
+            <small>{{ doc.qualification }} • {{ doc.experience }}</small>
+          </div>
+          <span class="timing-chip">🕒 {{ doc.timing }}</span>
+        </div>
+      </div>
+
+      <a routerLink="/guest/login" class="btn btn-primary dept-btn">Book Consultation</a>
+    </div>
+  </div>
+</section>
+<!-- Departments & Doctors Cards Section -->
+<section class="dept-container">
+  <div class="dept-grid">
+    <div class="dept-card" *ngFor="let dept of departments">
+      
+      <!-- Department Header -->
+      <div class="dept-header">
+        <span class="dept-icon">{{ dept.icon }}</span>
+        <div>
+          <h2>{{ dept.name }}</h2>
+          <p class="dept-desc">{{ dept.description }}</p>
+        </div>
+      </div>
+
+      <!-- Doctors List inside Department -->
+      <div class="doctors-section">
+        <h4>Specialist Doctors:</h4>
+        <div class="doctor-item" *ngFor="let doc of dept.doctors">
+          <div class="doc-info">
+            <span class="doc-name">{{ doc.name }}</span>
+            <span class="doc-qual">{{ doc.qualification }} • {{ doc.experience }}</span>
+            <span class="doc-time">🕒 {{ doc.timing }}</span>
+          </div>
+          <a routerLink="/login" class="book-btn">Book Appointment</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

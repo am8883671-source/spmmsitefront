@@ -1,0 +1,258 @@
+.dept-banner {
+  background: linear-gradient(135deg, #0f172a, #0d6efd);
+  color: var(--white);
+  padding: 50px 0;
+  text-align: center;
+}
+
+.dept-banner h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.dept-container {
+  padding: 50px 20px;
+}
+
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.dept-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.dept-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dept-icon {
+  font-size: 2.2rem;
+  background: var(--secondary-light);
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.dept-top h3 {
+  font-size: 1.25rem;
+  color: var(--dark);
+}
+
+.hod-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.dept-desc {
+  color: var(--slate);
+  font-size: 0.94rem;
+  margin-bottom: 18px;
+}
+
+.doctors-list {
+  background: var(--bg-light);
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.doctors-list h4 {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: var(--primary-dark);
+}
+
+.doctor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.doctor-item:last-child {
+  border-bottom: none;
+}
+
+.doctor-item strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+
+.doctor-item small {
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+
+.timing-chip {
+  background: var(--white);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.dept-btn {
+  width: 100%;
+}
+
+@media (max-width: 850px) {
+  .dept-grid { grid-template-columns: 1fr; }
+}
+/* Hero Section */
+.dept-hero {
+  background: linear-gradient(135deg, #1e56a0, #2b7de9);
+  color: #ffffff;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.dept-hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.dept-hero p {
+  font-size: 1.05rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Main Container */
+.dept-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 25px;
+}
+
+/* Department Card */
+.dept-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-top: 4px solid #2b7de9;
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dept-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(43, 125, 233, 0.15);
+}
+
+.dept-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid #eef2f7;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.dept-icon {
+  font-size: 2rem;
+  background: #eef5ff;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.dept-header h2 {
+  font-size: 1.25rem;
+  color: #1a2b49;
+  margin: 0 0 6px 0;
+}
+
+.dept-desc {
+  font-size: 0.9rem;
+  color: #5a6a85;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Doctors List */
+.doctors-section h4 {
+  font-size: 0.95rem;
+  color: #2b7de9;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.doctor-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafd;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #e6ecf5;
+}
+
+.doctor-item:last-child {
+  margin-bottom: 0;
+}
+
+.doc-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.doc-name {
+  font-weight: 600;
+  color: #1a2b49;
+  font-size: 1rem;
+}
+
+.doc-qual {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.doc-time {
+  font-size: 0.8rem;
+  color: #0d9488;
+  font-weight: 500;
+}
+
+.book-btn {
+  background: #2b7de9;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.book-btn:hover {
+  background: #1a5bb8;
+}

@@ -1,0 +1,63 @@
+.about-hero {
+  background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+  color: var(--white);
+  padding: 55px 0;
+  text-align: center;
+}
+
+.about-hero h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.about-content {
+  padding: 50px 20px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.about-grid h2 {
+  color: var(--primary-dark);
+  margin-bottom: 14px;
+}
+
+.mission-vision-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mv-card {
+  border-left: 4px solid var(--secondary);
+}
+
+.mv-card h3 {
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.infrastructure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.infra-item {
+  text-align: center;
+}
+
+.infra-item span {
+  font-size: 2.4rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 850px) {
+  .about-grid, .infrastructure-grid { grid-template-columns: 1fr; }
+}

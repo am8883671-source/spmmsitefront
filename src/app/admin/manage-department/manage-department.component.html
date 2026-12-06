@@ -1,0 +1,42 @@
+<div class="dept-admin-grid">
+  <div class="card">
+    <h3>➕ Add New Medical Department</h3>
+    <form (ngSubmit)="createDepartment()">
+      <div class="form-group">
+        <label>Department Name</label>
+        <input type="text" [(ngModel)]="newDept.name" name="name" placeholder="e.g. Ophthalmology & Eye Care" required>
+      </div>
+      <div class="form-group">
+        <label>Head Doctor Name</label>
+        <input type="text" [(ngModel)]="newDept.headDoctor" name="headDoctor" placeholder="e.g. Dr. Sameer Joshi" required>
+      </div>
+      <div class="form-group">
+        <label>Clinical Description</label>
+        <textarea rows="3" [(ngModel)]="newDept.description" name="description" placeholder="Services & facilities..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary full-w">Add Department</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>🏥 Active Hospital Departments</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Department</th>
+          <th>Head Doctor</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of departments">
+          <td><strong>{{ d.icon }} {{ d.name }}</strong></td>
+          <td>{{ d.headDoctor }}</td>
+          <td>
+            <button (click)="removeDepartment(d._id)" class="btn btn-danger btn-xs">Remove</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="card">
+  <h2>💬 Manage Patient Feedback</h2>
+  <p class="sub">Review ratings and comments submitted by patients</p>
+
+  <div class="fb-grid">
+    <div class="fb-item" *ngFor="let fb of feedbacks">
+      <div class="fb-top">
+        <div>
+          <strong>{{ fb.patientName }}</strong>
+          <span class="badge badge-info">{{ fb.department }}</span>
+        </div>
+        <span class="stars">⭐ {{ fb.rating }} / 5</span>
+      </div>
+      <p class="fb-comment">"{{ fb.comments }}"</p>
+      <button (click)="deleteFeedback(fb._id)" class="btn btn-danger btn-xs">Delete Review</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="rx-header-bar">
+  <div>
+    <h2>💊 Digital Prescriptions (E-Rx)</h2>
+    <p>Verified electronic prescriptions issued by Aarogya Care Hospital specialists</p>
+  </div>
+  <button (click)="printRx()" class="btn btn-outline">🖨️ Print Prescription</button>
+</div>
+
+<div class="rx-list">
+  <div class="card rx-card" *ngFor="let rx of prescriptions">
+    <div class="rx-top">
+      <div>
+        <span class="rx-id">{{ rx.id }}</span>
+        <h3>{{ rx.doctorName }}</h3>
+        <small>{{ rx.department }}</small>
+      </div>
+      <div class="rx-meta">
+        <p><strong>Patient:</strong> {{ patientName }}</p>
+        <p><strong>Date:</strong> {{ rx.date }}</p>
+      </div>
+    </div>
+
+    <div class="diagnosis-box">
+      <strong>Diagnosis:</strong> {{ rx.diagnosis }}
+    </div>
+
+    <table class="med-table">
+      <thead>
+        <tr>
+          <th>Medicine Name</th>
+          <th>Dosage</th>
+          <th>Duration</th>
+          <th>Instructions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of rx.medicines">
+          <td><strong>{{ m.name }}</strong></td>
+          <td><span class="badge badge-info">{{ m.dosage }}</span></td>
+          <td>{{ m.duration }}</td>
+          <td>{{ m.instructions }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="advice-note">
+      <strong>Doctor's Advice:</strong> {{ rx.advice }}
+    </div>
+  </div>
+</div>

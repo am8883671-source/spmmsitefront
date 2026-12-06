@@ -1,0 +1,39 @@
+.dept-admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+}
+
+h3 {
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+}
+
+.full-w { width: 100%; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--bg-light); }
+.btn-xs { padding: 5px 10px; font-size: 0.8rem; }
+
+@media (max-width: 850px) {
+  .dept-admin-grid { grid-template-columns: 1fr; }
+}

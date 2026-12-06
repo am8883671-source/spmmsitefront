@@ -1,0 +1,35 @@
+<div class="card">
+  <h2>📩 Manage Contact Enquiries</h2>
+  <p class="sub">Respond to and resolve visitor and patient enquiries</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Subject</th>
+        <th>Message</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of enquiries">
+        <td><strong>{{ e.name }}</strong></td>
+        <td>{{ e.email }} <br><small>{{ e.phone }}</small></td>
+        <td>{{ e.subject }}</td>
+        <td>{{ e.message }}</td>
+        <td>
+          <span class="badge" [ngClass]="e.status === 'Resolved' ? 'badge-success' : 'badge-warning'">
+            {{ e.status }}
+          </span>
+        </td>
+        <td>
+          <button *ngIf="e.status !== 'Resolved'" (click)="markResolved(e._id)" class="btn btn-primary btn-xs">
+            Mark Resolved
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

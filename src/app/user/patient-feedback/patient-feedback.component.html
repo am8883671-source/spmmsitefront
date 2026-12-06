@@ -1,0 +1,46 @@
+<div class="card feedback-card">
+  <h2>⭐ Patient Experience & Feedback</h2>
+  <p>Your feedback helps Aarogya Care Hospital continuously enhance patient care quality.</p>
+
+  <div *ngIf="submitted" class="alert-ok">
+    ✅ Thank you for sharing your valuable feedback with us!
+  </div>
+
+  <form (ngSubmit)="submitFeedback()">
+    <div class="form-group">
+      <label>Patient Name</label>
+      <input type="text" [(ngModel)]="feedback.patientName" name="patientName" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Department Visited</label>
+        <select [(ngModel)]="feedback.department" name="department">
+          <option>Cardiology & Heart Care</option>
+          <option>Neurology & Brain Center</option>
+          <option>Orthopedics & Joint Replacement</option>
+          <option>Pediatrics & Neonatology</option>
+          <option>Gynecology & Maternity Care</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Overall Rating (1 to 5 Stars)</label>
+        <select [(ngModel)]="feedback.rating" name="rating">
+          <option [ngValue]="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+          <option [ngValue]="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+          <option [ngValue]="3">⭐⭐⭐ (3 - Good)</option>
+          <option [ngValue]="2">⭐⭐ (2 - Fair)</option>
+          <option [ngValue]="1">⭐ (1 - Needs Improvement)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Your Feedback / Suggestions</label>
+      <textarea rows="4" [(ngModel)]="feedback.comments" name="comments" placeholder="Share your experience with doctors, staff, and hospital facilities..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+  </form>
+</div>

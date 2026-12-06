@@ -1,0 +1,6 @@
+h2 { color: var(--primary-dark); }
+.sub { color: var(--slate); margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.9rem; }
+th { background: var(--bg-light); }
+.btn-xs { padding: 5px 10px; font-size: 0.8rem; }

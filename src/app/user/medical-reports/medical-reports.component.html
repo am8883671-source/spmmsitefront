@@ -1,0 +1,25 @@
+<div class="reports-header">
+  <h2>🧪 Diagnostic & Medical Reports</h2>
+  <p>View and download your NABL-accredited pathology and radiology test results</p>
+</div>
+
+<div class="reports-grid">
+  <div class="card report-card" *ngFor="let rep of reports">
+    <div class="rep-top">
+      <span class="rep-id">{{ rep.reportId }}</span>
+      <span class="badge" [ngClass]="rep.status === 'Normal' ? 'badge-success' : 'badge-warning'">
+        {{ rep.status }}
+      </span>
+    </div>
+
+    <h3>{{ rep.testName }}</h3>
+    <p class="rep-meta">{{ rep.department }} • Referred by {{ rep.doctorName }}</p>
+    <p class="rep-date">📅 Test Date: {{ rep.date }}</p>
+
+    <div class="rep-summary">
+      <strong>Key Findings:</strong> {{ rep.summary }}
+    </div>
+
+    <button (click)="downloadReport(rep)" class="btn btn-outline full-w">⬇️ Download Lab Report</button>
+  </div>
+</div>

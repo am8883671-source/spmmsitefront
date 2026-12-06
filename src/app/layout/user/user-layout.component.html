@@ -1,0 +1,41 @@
+<div class="portal-wrapper">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="logo-icon">🏥</span>
+      <div>
+        <h2>Aarogya Care</h2>
+        <small>Patient Portal</small>
+      </div>
+    </div>
+
+    <div class="user-profile-box">
+      <div class="avatar">{{ userName.charAt(0).toUpperCase() }}</div>
+      <div>
+        <h4>{{ userName }}</h4>
+        <span>{{ userEmail || 'patient@gmail.com' }}</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/user/book-appointment" routerLinkActive="active">📅 Book Appointment</a>
+      <a routerLink="/user/my-appointment" routerLinkActive="active">📋 My Appointments</a>
+      <a routerLink="/user/digital-prescription" routerLinkActive="active">💊 Digital Prescription</a>
+      <a routerLink="/user/medical-reports" routerLinkActive="active">🧪 Medical Reports</a>
+      <a routerLink="/user/patient-feedback" routerLinkActive="active">⭐ Patient Feedback</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()" class="btn btn-danger logout-btn">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <div class="portal-content">
+    <header class="topbar">
+      <h3>Welcome back, {{ userName }}!</h3>
+      <span class="badge badge-info">24/7 Patient Care Desk</span>
+    </header>
+    <div class="page-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <span class="auth-icon">🏥</span>
+      <h2>Patient Registration</h2>
+      <p>Create your Aarogya Care Hospital health account</p>
+    </div>
+
+    <form (ngSubmit)="onRegister()">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="patient.name" name="name" placeholder="e.g. Rohan Deshmukh" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email (Gmail)</label>
+          <input type="email" [(ngModel)]="patient.email" name="email" placeholder="rohan@gmail.com" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="text" [(ngModel)]="patient.phone" name="phone" placeholder="9876543210" required>
+        </div>
+      </div>
+
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" [(ngModel)]="patient.age" name="age" placeholder="28" required>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select [(ngModel)]="patient.gender" name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select [(ngModel)]="patient.bloodGroup" name="bloodGroup">
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Create Password</label>
+        <input type="password" [(ngModel)]="patient.password" name="password" placeholder="Enter password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary full-btn">Register Patient</button>
+    </form>
+
+    <p class="auth-switch">
+      Already registered? <a routerLink="/guest/login">Login here</a>
+    </p>
+  </div>
+</div>

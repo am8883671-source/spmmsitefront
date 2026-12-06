@@ -1,0 +1,58 @@
+<div class="kpi-grid">
+  <div class="card kpi-card blue">
+    <span>🧑‍⚕️ Total Patients</span>
+    <h2>{{ totalPatients }}</h2>
+    <small>Registered in Aarogya Care</small>
+  </div>
+  <div class="card kpi-card teal">
+    <span>📅 OPD Appointments</span>
+    <h2>{{ totalAppointments }}</h2>
+    <small>Active & scheduled visits</small>
+  </div>
+  <div class="card kpi-card indigo">
+    <span>🏥 Departments</span>
+    <h2>{{ totalDepartments }}</h2>
+    <small>Multi-specialty units</small>
+  </div>
+  <div class="card kpi-card amber">
+    <span>📩 Open Enquiries</span>
+    <h2>{{ totalEnquiries }}</h2>
+    <small>Patient helpdesk queries</small>
+  </div>
+</div>
+
+<div class="card recent-section">
+  <h3>Recent Patient Appointments</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Patient Name</th>
+        <th>Department</th>
+        <th>Doctor</th>
+        <th>Date & Time</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let apt of recentAppointments">
+        <td><strong>{{ apt._id }}</strong></td>
+        <td>{{ apt.patientName }}</td>
+        <td>{{ apt.department }}</td>
+        <td>{{ apt.doctorName }}</td>
+        <td>{{ apt.date }} ({{ apt.timeSlot }})</td>
+        <td>
+          <span class="badge" [ngClass]="apt.status === 'Cancelled' ? 'badge-danger' : 'badge-success'">
+            {{ apt.status }}
+          </span>
+        </td>
+        <td>
+          <button *ngIf="apt.status !== 'Completed'" (click)="markCompleted(apt._id)" class="btn btn-primary btn-xs">
+            Complete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
